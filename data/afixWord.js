@@ -62,7 +62,7 @@ let verseData =null;
 
 function setDictionary() {
 
-     const letter = 'd';
+     const letter = 'dd';
      const regex = new RegExp(`\\[${letter}\\d+\\]`, 'g');
      verseData = verseData.replace(regex, '');
      const wordPath = './data/ZMETA/DWord.json';
@@ -110,7 +110,7 @@ function setDictionary() {
 
 function setReference() {
 
-     const letter = 'r';
+     const letter = 'rr';
      const regex = new RegExp(`\\[${letter}\\d+\\]`, 'g');
      verseData = verseData.replace(regex, '');
 
@@ -153,7 +153,7 @@ function minifyJson() {
      let jsonData = JSON.parse(verseData);
      var minFilePath = `data\\${abr}\\${abr}Verses.min.json`;
      fs.writeFileSync(minFilePath, JSON.stringify(jsonData));
-
+     
      const definitionPath = './data/ZMETA/Def.json';
      const definitionMinPath = './data/ZMETA/Def.min.json';
      let definitionData = fs.readFileSync(definitionPath, 'utf8');

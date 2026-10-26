@@ -16,6 +16,7 @@
      --headerBackground: #c02b31;
      --headlineBackground: #8e8c8c;
      --headlineColor: white;
+     --italicEmphasis: #545353;
 
      --lightGrayEmphasis: #757575;
      --lightGreenEmphasis: #07f007;
@@ -155,6 +156,7 @@ div#id-pageContainer::-webkit-scrollbar-thumb:hover { background: #555 !importan
 #id-citationBtn1 { position: absolute; right: 1em; cursor: pointer; }
 .cs-ckdBox { outline: 3px solid #faec24 !important; }
 
+.cs-italic { color: var(--italicEmphasis); font-weight: 500; font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
 /* Academic-style superscript link */
 .cs-citationLink { font-size: 0.7em; line-height: 0;/* Prevents disrupting paragraph line height */ position: relative; vertical-align: baseline;/* Aligns with text base first */ top: 0.2em;/* Manually shifts it up cleanly */ padding-left: 1px; padding-right: 1px; text-decoration: none; color: #0066cc; font-weight: 500; }
 

@@ -1,6 +1,6 @@
 /*******************************/
 // Golbal Variables
-const dateEdited = '10-19-2026';
+const dateEdited = '10-26-2026';
 const copyrighted = '2018-2026';
 const goHome = 'https://thearkbible.com';
 const isLive = false;
@@ -413,7 +413,7 @@ const versions = [
     {
         "ar": "AKV",
         "id": 3,
-        "rdl": 0,
+        "rdl": 1,
         "t": "Authorized King James Version"
     },
     {
@@ -688,6 +688,10 @@ async function openCitations(e = null) {
           ck.type = 'checkbox';
           lbl.appendChild(ck);
           lbl.appendChild(document.createTextNode(' Enable Dictionary'));
+          sp = document.createElement('span');
+          sp.classList.add('cs-citationLink');
+          sp.textContent = '[d]';
+          lbl.appendChild(sp);
           cit.appendChild(lbl);
           if (dictionaryOn) { ck.checked = true; ck.classList.add('cs-ckdBox');  };
 
@@ -702,6 +706,10 @@ async function openCitations(e = null) {
           ck.type = 'checkbox';
           lbl.appendChild(ck);
           lbl.appendChild(document.createTextNode(' Enable References'));
+          sp = document.createElement('span');
+          sp.classList.add('cs-citationLink');
+          sp.textContent = '[r]';
+          lbl.appendChild(sp);
           cit.appendChild(lbl);
           if (referencesOn) { ck.checked = true; ck.classList.add('cs-ckdBox'); };
 
@@ -751,6 +759,8 @@ function darkTheme() {
      theme.style.setProperty('--gradientDark', '#1a0303');
      theme.style.setProperty('--gradientLight', '#5d656e');
      theme.style.setProperty('--greenEmphasis', '#34b334');
+     theme.style.setProperty('--italicEmphasis', '#f1f2f9');
+
      theme.style.setProperty('--lighterMaroonEmphasis', '#fa4d4d');
      theme.style.setProperty('--mainBackground', '#473e3e');
      theme.style.setProperty('--navyEmphasis', '#709cdf');
@@ -872,13 +882,13 @@ async function getChapter(A1 = '', AA = '', verses1 = null) {
                let lnk = '';
                let regex = '';
                switch (alph) {
-                    case "d":
-                         regex = /d(\d+)/g;
-                         lnk = `onclick="getDefinition(event)" class="cs-citationLink">[${alph}]</a>`;
+                    case "dd":
+                         regex = /dd(\d+)/g;
+                         lnk = `onclick="getDefinition(event)" class="cs-citationLink">[d]</a>`;
                          break;
-                    case "r":
-                         regex = /r(\d+)/g;
-                         lnk = `onclick="getReference(event)" class="cs-citationLink">[${alph}]</a>`;
+                    case "rr":
+                         regex = /rr(\d+)/g;
+                         lnk = `onclick="getReference(event)" class="cs-citationLink">[r]</a>`;
                          break;
                };
                //const regex = /d(\d+)/g; // Note the 'g' (global) flag
@@ -913,35 +923,33 @@ async function getChapter(A1 = '', AA = '', verses1 = null) {
                let verid = Number(activeVersionID.slice('id-version'.length));
                let val = getVersionsABR(verid);
                let citationBtn = document.getElementById('id-citationSettings');
-               if (val === 'AKV') {
-                    if (citationBtn) { citationBtn.style.display = 'none'; };
-               } else {
-                    if (citationsOn) {
+               if (citationsOn) {
 
-                         if (vt.includes("[d")) {
-                              if (dictionaryOn) { vt = addLink(vt, 'd'); }
-                              else { //let text = vt.replace(/\[[a-zA-Z]\d+\]/g, '');
-                                   let text = vt.replace(/\[d\d*\]/g, '');
-                                   vt = text;
-                              };
+                    if (vt.includes("[dd")) {
+                         if (dictionaryOn) { vt = addLink(vt, 'dd'); }
+                         else { //let text = vt.replace(/\[[a-zA-Z]\d+\]/g, '');
+                              let txt = vt.replace(/\[dd\d*\]/g, '');
+                              vt = txt;
                          };
-
-                         if (vt.includes("[r")) {
-                              if (referencesOn) { vt = addLink(vt, 'r');
-                              } else { //let text = vt.replace(/\[[a-zA-Z]\d+\]/g, '');
-                              let text = vt.replace(/\[r\d*\]/g, '');
-                              vt = text;
-                              };
-                         };
-
-                    } else {
-                         let text = vt.replace(/\[[a-zA-Z]\d+\]/g, '');
-                         vt = text;
                     };
-                    if (citationBtn) { citationBtn.style.display = 'block'; };
-               };
-               text.innerHTML = v.jq === 1 ? JesusQuote(vt) : vt;
 
+                    if (vt.includes("[rr")) {
+                         if (referencesOn) { vt = addLink(vt, 'rr');
+                         } else { //let text = vt.replace(/\[[a-zA-Z]\d+\]/g, '');
+                         let txt = vt.replace(/\[rr\d*\]/g, '');
+                         vt = txt;
+                         };
+                    };
+
+               } else {
+                    let txt = vt.replace(/\[[a-zA-Z][a-zA-Z]\d+\]/g, '');
+                    vt = txt;
+               };
+               if (citationBtn) { citationBtn.style.display = 'block'; };
+
+               let rndr = v.jq === 1 ? JesusQuote(vt) : vt;
+               if (val === 'AKV') { rndr = rndr.replace(/\[(?![a-z]{2}\d+)(?![a-z]\])([^\]]+)\]/gi, '<i class="cs-italic" >$1</i>'); };
+               text.innerHTML = rndr;
                sp.appendChild(text);
                return sp;
           };
@@ -1301,6 +1309,8 @@ function lightTheme() {
      theme.style.setProperty('--gradientLight', '#0e4194');
      theme.style.setProperty('--gradientDark', '#102952');
      theme.style.setProperty('--greenEmphasis', '#045004');
+     theme.style.setProperty('--italicEmphasis', '#545353');
+
      theme.style.setProperty('--lighterMaroonEmphasis', '#ba0e0e');
      theme.style.setProperty('--mainBackground', 'white');
      theme.style.setProperty('--navyEmphasis', 'navy');
