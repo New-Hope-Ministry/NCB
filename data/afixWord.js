@@ -153,7 +153,7 @@ function minifyJson() {
      let jsonData = JSON.parse(verseData);
      var minFilePath = `data\\${abr}\\${abr}Verses.min.json`;
      fs.writeFileSync(minFilePath, JSON.stringify(jsonData));
-     
+
      const definitionPath = './data/ZMETA/Def.json';
      const definitionMinPath = './data/ZMETA/Def.min.json';
      let definitionData = fs.readFileSync(definitionPath, 'utf8');
