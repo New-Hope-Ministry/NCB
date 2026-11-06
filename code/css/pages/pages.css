@@ -66,5 +66,6 @@ tr:nth-child(even) { background-color: #f2f2f2; color: var(--darkGray); }
 #id-sortBookHelp { display: inline-flex; justify-content: center; align-items: center; height: 1.2em; width: 1.2em;  padding: .3em; cursor: pointer; border: 2px solid #434242; border-radius: 50%; background-color: white; }
 #id-themeNote { position: relative; padding-left: 0; }
 #id-watershed { color: red; font-size: .8em; padding: .5em; border-radius: 6px; background-color: aquamarine; width: 79%; max-width: 95%; margin: auto; margin-top: -.5em; overflow: hidden; line-height: 1.5rem; text-align: center; justify-content: space-evenly; word-wrap: break-word; overflow-wrap: break-word;}
+.cs-reason { color: red; font-size: .8em; padding: 1em; border-radius: 6px; background-color: aquamarine; width: 93%; margin: auto; margin-top: -.5em; overflow: hidden; line-height: 1.5rem; justify-content: center; }
 
 @media (max-width: 768px) { .cs-endLine { width: 85%; } .cs-TWF { position: relative; width: 90%; top: 1em; } .cs-tbl { font-size: .7em; } }
