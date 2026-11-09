@@ -105,7 +105,7 @@ function setDictionary() {
           });
      });
      fs.writeFileSync(versePath, JSON.stringify(records, null, 2), 'utf8');
-     console.log('Dictionary complete!');
+     console.log(`${abr} Dictionary completed!`);
 };
 
 function setReference() {
@@ -134,7 +134,7 @@ function setReference() {
 
      };
      fs.writeFileSync(versePath, JSON.stringify(records, null, 2), 'utf8');
-     console.log('Reference complete!');
+     console.log(`${abr} Reference completed!`);
 };
 
 function deleteAllBrackets() {
@@ -145,7 +145,7 @@ function deleteAllBrackets() {
      let jsonData = JSON.parse(verseData);
      verseData = JSON.stringify(jsonData, null, 2);
      fs.writeFileSync(versePath, verseData, 'utf8');
-     console.log('Brackets Deleted!');
+     console.log(`${abr} Brackets Deleted!`);
 };
 
 function minifyJson() {
@@ -166,7 +166,7 @@ function minifyJson() {
      jsonData = JSON.parse(referenceData);
      fs.writeFileSync(referenceMinPath, JSON.stringify(jsonData));
 
-     console.log('Files Minified!');
+     console.log(`${abr} Files Minified!`);
 };
 
 function run(func, ver) {
@@ -190,12 +190,11 @@ function run(func, ver) {
                minifyJson();
                break;
      };
-}
-
+};
 run(4, 'TWF');
 //deleteAllBrackets();  1
 //setReference();  2
 //setDictionary();  3
 //minifyJson();  4
 
-console.log('Finished and complete!');
+console.log('ALL Finished and Complete!');

@@ -1,6 +1,6 @@
 /*******************************/
 // Golbal Variables
-const dateEdited = '11-4-2026';
+const dateEdited = '11-9-2026';
 const copyrighted = '2018-2026';
 const goHome = 'https://thearkbible.com';
 const isLive = false;
