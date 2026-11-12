@@ -57,6 +57,7 @@ const versions = [
 ];
 
 let abr = '';
+let minn = false;
 let versePath = '';
 let verseData =null;
 
@@ -91,7 +92,6 @@ function setDictionary() {
           };
 
           const seenWords = groupAsteriskWords.get(groupKey);
-
           const regex = new RegExp(`\\b([a-zA-ZÀ-ÿ]+)\\[([${letter}\\d]*${letter}[${letter}\\d]*)\\]([^\\w\\s]*)`, 'g');
 
           record.vt = record.vt.replace(regex, (match, word, bracketContent, punctuation) => {
@@ -104,7 +104,6 @@ function setDictionary() {
                };
           });
      });
-     fs.writeFileSync(versePath, JSON.stringify(records, null, 2), 'utf8');
      console.log(`${abr} Dictionary completed!`);
 };
 
@@ -122,18 +121,9 @@ function setReference() {
 
           let i = records.findIndex(rec => rec.vid === item.vid);
           const record = records[i].vt;
-
-          /*if (abr === 'TWF') {
-               const targetWord = item.pwd;
-               //Matches the base word only if it is NOT followed by an apostrophe and a suffix
-               const regex = new RegExp(`(?<![\\w-])BaseWord(?!'[a-zA-ZÀ-ÿ])(?![\\w-])`.replace('BaseWord', targetWord), 'gi');
-               records[i].vt = record.replace(regex, (match) => `${match}[${letter}${item.rid}]`);
-          } else { records[i].vt = `${record}[${letter}${item.rid}]`; };*/
-
           records[i].vt = `${record}[${letter}${item.rid}]`;
-
      };
-     fs.writeFileSync(versePath, JSON.stringify(records, null, 2), 'utf8');
+     verseData = JSON.stringify(records, null, 2)
      console.log(`${abr} Reference completed!`);
 };
 
@@ -142,59 +132,56 @@ function deleteAllBrackets() {
      //This deletes any letter prefix
      const regex = /\[[a-zA-ZÀ-ÿ]+\d+\]/g;
      verseData = verseData.replace(regex, '');
-     let jsonData = JSON.parse(verseData);
-     verseData = JSON.stringify(jsonData, null, 2);
-     fs.writeFileSync(versePath, verseData, 'utf8');
      console.log(`${abr} Brackets Deleted!`);
 };
 
 function minifyJson() {
 
      let jsonData = JSON.parse(verseData);
-     var minFilePath = `data\\${abr}\\${abr}Verses.min.json`;
+     var minFilePath = `data\\${abr}\\${abr}Verses.json`;
      fs.writeFileSync(minFilePath, JSON.stringify(jsonData));
 
      const definitionPath = './data/ZMETA/Def.json';
-     const definitionMinPath = './data/ZMETA/Def.min.json';
+     const definitionMinPath = './data/ZMETA/Def.json';
      let definitionData = fs.readFileSync(definitionPath, 'utf8');
      jsonData = JSON.parse(definitionData);
      fs.writeFileSync(definitionMinPath, JSON.stringify(jsonData));
 
      const referencePath = './data/ZMETA/Ref.json';
-     const referenceMinPath = './data/ZMETA/Ref.min.json';
+     const referenceMinPath = './data/ZMETA/Ref.json';
      let referenceData = fs.readFileSync(referencePath, 'utf8');
      jsonData = JSON.parse(referenceData);
      fs.writeFileSync(referenceMinPath, JSON.stringify(jsonData));
 
-     console.log(`${abr} Files Minified!`);
+     console.log(`${abr} All Files Minified!`);
+     console.log('...');
 };
 
-function run(func, ver) {
+function minifyVerses() {
 
-     const idx = versions.findIndex(rec => rec.ar === ver);
-     abr = versions[idx].ar;
+     let jsonData = JSON.parse(verseData);
+     var minFilePath = `data\\${abr}\\${abr}Verses.json`;
+     fs.writeFileSync(minFilePath, JSON.stringify(jsonData));
+     console.log(`${abr} Files Minified!`);
+     console.log('...');
+};
+
+function run(ver) {
+
+     abr = ver;
      versePath = `data\\${abr}\\${abr}Verses.json`;
      verseData = fs.readFileSync(versePath, 'utf8');
 
-     switch(func) {
-          case 1:
-               deleteAllBrackets();
-               break;
-          case 2:
-               setReference();
-               break;
-          case 3:
-               setDictionary();
-               break;
-          case 4:
-               minifyJson();
-               break;
-     };
+     deleteAllBrackets();
+     setReference();
+     setDictionary();
+     if (minn) { minifyVerses(); } else { minifyJson(); minn = true; };
 };
-run(4, 'TWF');
-//deleteAllBrackets();  1
-//setReference();  2
-//setDictionary();  3
-//minifyJson();  4
+
+console.log('Started..................!');
+//for (const item of versions) { run(item.ar); };
+run('TWF');
 
 console.log('ALL Finished and Complete!');
+console.log('**************************');
+console.log('**************************');

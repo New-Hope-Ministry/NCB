@@ -202,6 +202,12 @@ function readRandomChapter(e = null) {
      activeChapterID = `id-chapter${cn}`;
      getChapter();
      closeBoxes();
+     selected(activeBookID, 'id-books');
+     selected(activeChapterID, 'id-chapters');
+     setQuerystring('bid', bid);
+     setQuerystring('cn', cn);
+     // getMenus is in shared.js, but it calls setMenu in the apps.js
+     getMenus();
      document.getElementById('top').scrollIntoView({ block: 'start' });
 };
 
