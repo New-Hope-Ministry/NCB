@@ -8,55 +8,41 @@ const versions = [
     {
         "ar": "AKJ",
         "id": 1,
-        "rdl": 0,
         "t": "American King James Version"
     },
     {
         "ar": "ASV",
         "id": 2,
-        "rdl": 0,
         "t": "American Standard Version"
     },
     {
         "ar": "AKV",
         "id": 3,
-        "rdl": 0,
         "t": "Authorized King James Version"
     },
     {
         "ar": "BSB",
         "id": 4,
-        "rdl": 0,
         "t": "Berean Standard Bible"
     },
     {
         "ar": "DRB",
         "id": 5,
-        "rdl": 0,
         "t": "Douay-Rheims Bible"
     },
     {
         "ar": "ERV",
         "id": 6,
-        "rdl": 0,
         "t": "English Revised Version"
     },
     {
         "ar": "KJV",
         "id": 7,
-        "rdl": 0,
         "t": "King James Version"
-    },
-    {
-        "ar": "SLT",
-        "id": 8,
-        "rdl": 0,
-        "t": "Smith's Literal Translation"
     },
     {
         "ar": "TWF",
         "id": 9,
-        "rdl": 1,
         "t": "Twenty-First Century Version"
     }
 ];
@@ -527,7 +513,7 @@ while (i < 4) {
      item.vt = item.vt.replaceAll("´\"X", "´\" X");
      item.vt = item.vt.replaceAll("´\"Y", "´\" Y");
      item.vt = item.vt.replaceAll("´\"Z", "´\" Z");
-     
+
      item.vt = item.vt.replaceAll(":'", ": '");
      item.vt = item.vt.replaceAll(':"', ': "');
      item.vt = item.vt.replaceAll("\"\"", "\" \"");

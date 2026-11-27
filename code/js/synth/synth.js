@@ -69,8 +69,8 @@ window.onbeforeunload = (event) => {
           if (!activeVersionID) { activeVersionID = localStorage.getItem("activeVersionID"); };
           if (!activeVersionID) { activeVersionID = defaultVersionID };
 
-          let bid = params.get('bid');
-          if (bid) { activeBookID = `id-book${bid}`; };
+          let bkd = params.get('bkd');
+          if (bkd) { activeBookID = `id-book${bkd}`; };
           if (!activeBookID) { activeBookID = localStorage.getItem("activeBookID"); };
           if (!activeBookID) { activeBookID = defaultBookID; };
 
@@ -166,8 +166,8 @@ window.onbeforeunload = (event) => {
                     val = getVersionsABR(verid);
                     break;
                case "id-MenuBtn2":
-                    let bid = Number(activeBookID.slice("id-book".length));
-                    val = getBookTitle(bid);
+                    let bkd = Number(activeBookID.slice("id-book".length));
+                    val = getBookTitle(bkd);
                     break;
                case "id-MenuBtn3":
                     val = `${Number(activeChapterID.slice("id-chapter".length))}:`;
@@ -189,7 +189,7 @@ window.onbeforeunload = (event) => {
           };
           if (activeBookID) {
                id = Number(activeBookID.slice("id-book".length));
-               setQuerystring('bid', id);
+               setQuerystring('bkd', id);
                selected(activeBookID, 'id-books');
           };
           if (activeChapterID) {

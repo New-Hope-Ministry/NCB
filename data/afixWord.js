@@ -3,55 +3,41 @@ const versions = [
      {
           "ar": "AKJ",
           "id": 1,
-          "rdl": 0,
           "t": "American King James Version"
      },
      {
           "ar": "ASV",
           "id": 2,
-          "rdl": 0,
           "t": "American Standard Version"
      },
      {
           "ar": "AKV",
           "id": 3,
-          "rdl": 0,
           "t": "Authorized King James Version"
      },
      {
           "ar": "BSB",
           "id": 4,
-          "rdl": 0,
           "t": "Berean Standard Bible"
      },
      {
           "ar": "DRB",
           "id": 5,
-          "rdl": 0,
           "t": "Douay-Rheims Bible"
      },
      {
           "ar": "ERV",
           "id": 6,
-          "rdl": 0,
           "t": "English Revised Version"
      },
      {
           "ar": "KJV",
           "id": 7,
-          "rdl": 0,
           "t": "King James Version"
-     },
-     {
-          "ar": "SLT",
-          "id": 8,
-          "rdl": 0,
-          "t": "Smith's Literal Translation"
      },
      {
           "ar": "TWF",
           "id": 9,
-          "rdl": 1,
           "t": "Twenty-First Century Version"
      }
 ];
@@ -59,7 +45,7 @@ const versions = [
 let abr = '';
 let minn = false;
 let versePath = '';
-let verseData =null;
+let verseData = null;
 
 function setDictionary() {
 
@@ -70,21 +56,82 @@ function setDictionary() {
      const wordFile = fs.readFileSync(wordPath, 'utf8');
      const jsonData = JSON.parse(wordFile);
 
+     /*
      for (const item of jsonData) {
           const targetWord = item.Word;
           // Matches the base word only if it is NOT followed by an apostrophe and a suffix
           const regex = new RegExp(`(?<![\\w-])BaseWord(?!'[a-zA-ZÀ-ÿ])(?![\\w-])`.replace('BaseWord', targetWord), 'gi');
           verseData = verseData.replace(regex, (match) => `${match}[${letter}${item.WordID}]`);
-     };
+     };*/
+/*
+const singleWordOnly = /^[a-zA-ZÀ-ÿ]+$/;
+for (const item of jsonData) {
+  const targetWord = item.Word;
+  if (!singleWordOnly.test(targetWord)) continue;
+
+  const escapedWord = targetWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Matches the base word only if it is NOT followed by an apostrophe and a suffix
+  const regex = new RegExp(
+    `(?<![\\w-])${escapedWord}(?!'[a-zA-ZÀ-ÿ])(?![\\w-])`,
+    'gi'
+  );
+
+  verseData = verseData.replace(regex, (match) => `${match}[${letter}${item.WordID}]`);
+}*/
+
+const singleWordOnly = /^[a-zA-ZÀ-ÿ]+$/;
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Map lowercase single words to their WordID (skipping multi-word, bracketed, or punctuated entries)
+const wordIdByLower = new Map();
+for (const item of jsonData) {
+  const targetWord = item?.Word;
+  if (typeof targetWord !== 'string' || !singleWordOnly.test(targetWord)) {
+    continue;
+  }
+  const key = targetWord.toLowerCase();
+  if (!wordIdByLower.has(key)) {
+    wordIdByLower.set(key, item.WordID);
+  };
+};
+
+function tagVerseOnce(verseData, letter, wordMap) {
+  if (wordMap.size === 0) return verseData;
+
+  // Longest-first reduces prefix collisions when one word starts another
+  const alternation = Array.from(wordMap.keys())
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRegex)
+    .join('|');
+
+  // Branch 1: existing [...] span (matched and kept as-is)
+  // Branch 2: single word outside [...] not followed by 'suffix or an existing [...]
+  const singlePassRegex = new RegExp(
+    `\\[[^\\]]*\\]|(?<![\\w-])(?:${alternation})(?!'[a-zA-ZÀ-ÿ])(?![\\w-])(?:\\[[^\\]]*\\])?`,
+    'gi'
+  );
+
+  return verseData.replace(singlePassRegex, (match) => {
+    // Existing [...] span or already-tagged word[...]: keep unchanged
+    if (match.startsWith('[') || match.endsWith(']')) {
+      return match;
+    }
+    const wordId = wordMap.get(match.toLowerCase());
+    return wordId !== undefined ? `${match}[${letter}${wordId}]` : match;
+  });
+}
+
+verseData = tagVerseOnce(verseData, letter, wordIdByLower);
+
 
      const records = JSON.parse(verseData);
-     // Map to track seen asterisk words for each unique combination of bid, cn, and vn
+     // Map to track seen asterisk words for each unique combination of bkd, cn, and vn
      const groupAsteriskWords = new Map();
 
      records.forEach(record => {
           // Create a composite key for the matching criteria
-          //const groupKey = `${record.bid}-${record.cn}`;
-          const groupKey = `${record.bid}-${record.cn}-${record.vn}`;
+          //const groupKey = `${record.bkd}-${record.cn}`;
+          const groupKey = `${record.bkd}-${record.cn}-${record.vn}`;
 
           // Initialize a tracking Set for this group if it doesn't exist
           if (!groupAsteriskWords.has(groupKey)) {
@@ -93,7 +140,6 @@ function setDictionary() {
 
           const seenWords = groupAsteriskWords.get(groupKey);
           const regex = new RegExp(`\\b([a-zA-ZÀ-ÿ]+)\\[([${letter}\\d]*${letter}[${letter}\\d]*)\\]([^\\w\\s]*)`, 'g');
-
           record.vt = record.vt.replace(regex, (match, word, bracketContent, punctuation) => {
                const lowerWord = word.toLowerCase();
                if (seenWords.has(lowerWord)) {
@@ -104,6 +150,10 @@ function setDictionary() {
                };
           });
      });
+     /*if (abr === 'AKV') {
+          const nestedBracketRegex = /\[([^\[\]]+)\[([^\[\]]+)\]\]/g;
+          verseData = verseData.replace(nestedBracketRegex, '[$1][$2]');
+     };*/
      console.log(`${abr} Dictionary completed!`);
 };
 
@@ -179,8 +229,8 @@ function run(ver) {
 };
 
 console.log('Started..................!');
-//for (const item of versions) { run(item.ar); };
-run('TWF');
+for (const item of versions) { run(item.ar); };
+//run('AKV');
 
 console.log('ALL Finished and Complete!');
 console.log('**************************');

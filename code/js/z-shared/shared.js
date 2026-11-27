@@ -1,6 +1,6 @@
 /*******************************/
 // Golbal Variables
-const dateEdited = '11-9-2026';
+const dateEdited = '11-27-2026';
 const copyrighted = '2018-2026';
 const goHome = 'https://thearkbible.com';
 const isLive = false;
@@ -401,55 +401,41 @@ const versions = [
     {
         "ar": "AKJ",
         "id": 1,
-        "rdl": 0,
         "t": "American King James Version"
     },
     {
         "ar": "ASV",
         "id": 2,
-        "rdl": 0,
         "t": "American Standard Version"
     },
     {
         "ar": "AKV",
         "id": 3,
-        "rdl": 1,
         "t": "Authorized King James Version"
     },
     {
         "ar": "BSB",
         "id": 4,
-        "rdl": 0,
         "t": "Berean Standard Bible"
     },
     {
         "ar": "DRB",
         "id": 5,
-        "rdl": 0,
         "t": "Douay-Rheims Bible"
     },
     {
         "ar": "ERV",
         "id": 6,
-        "rdl": 0,
         "t": "English Revised Version"
     },
     {
         "ar": "KJV",
         "id": 7,
-        "rdl": 0,
         "t": "King James Version"
-    },
-    {
-        "ar": "SLT",
-        "id": 8,
-        "rdl": 0,
-        "t": "Smith's Literal Translation"
     },
     {
         "ar": "TWF",
         "id": 9,
-        "rdl": 1,
         "t": "Twenty-First Century Version"
     }
 ];
@@ -470,20 +456,20 @@ async function lastChapter(e = null) {
      // Navigates the page to the previous chapter
      stopBubbles(e);
      if (!boxesLoaded) { await loadBoxes(); };
-     let bid = Number(activeBookID.slice("id-book".length));
+     let bkd = Number(activeBookID.slice("id-book".length));
      let cn = Number(activeChapterID.slice("id-chapter".length)) - 1;
 
      let loadChpts = false;
      if (cn < 1) {
           cn = 1;
-          bid--;
-          if (bid < 1) { bid = 1; };
-          let books = await getBooksVolume(bid);
-          let i = books.findIndex(rec => rec.id === bid);
+          bkd--;
+          if (bkd < 1) { bkd = 1; };
+          let books = await getBooksVolume(bkd);
+          let i = books.findIndex(rec => rec.id === bkd);
           cn = books[i].c;
           loadChpts = true;
      };
-     nextLast(bid, cn, loadChpts);
+     nextLast(bkd, cn, loadChpts);
      return true;
 };
 
@@ -492,27 +478,27 @@ async function nextChapter(e = null) {
      // Navigates the page to the next chapter
      stopBubbles(e);
      if (!boxesLoaded) { await loadBoxes(); };
-     let bid = Number(activeBookID.slice("id-book".length));
+     let bkd = Number(activeBookID.slice("id-book".length));
      let cn = Number(activeChapterID.slice("id-chapter".length)) + 1;
-     let books = await getBooksVolume(bid);
-     let i = books.findIndex(rec => rec.id === bid);
+     let books = await getBooksVolume(bkd);
+     let i = books.findIndex(rec => rec.id === bkd);
      chs = books[i].c;
 
      let loadChpts = false;
      if (cn > chs) {
-          bid++;
+          bkd++;
           cn = 1;
-          if (bid > 66) { bid = 66; };
+          if (bkd > 66) { bkd = 66; };
           loadChpts = true;
      };
-     nextLast(bid, cn, loadChpts);
+     nextLast(bkd, cn, loadChpts);
      return true;
 };
 
-async function nextLast(bid, cn, loadChpts) {
+async function nextLast(bkd, cn, loadChpts) {
 
      // Called by lastChapter() and nextChapter() to change the chapter
-     activeBookID = `id-book${bid}`;
+     activeBookID = `id-book${bkd}`;
      activeChapterID = `id-chapter${cn}`;
      closeBoxes();
      if (loadChpts) { loadChapters(changeChapter) };
@@ -521,7 +507,7 @@ async function nextLast(bid, cn, loadChpts) {
      removeQueryParam('vh');
      selected(activeBookID, 'id-books');
      selected(activeChapterID, 'id-chapters');
-     setQuerystring('bid', bid);
+     setQuerystring('bkd', bkd);
      setQuerystring('cn', cn);
      // getMenus is in shared.js, but it calls setMenu in the apps.js
      getMenus();
@@ -533,8 +519,8 @@ function changeBook(e = null) {
      // Change the active Bible book
      stopBubbles(e);
      if (e) { activeBookID = e.target.id; };
-     let bid = Number(activeBookID.slice("id-book".length));
-     nextLast(bid, 1, true);
+     let bkd = Number(activeBookID.slice("id-book".length));
+     nextLast(bkd, 1, true);
 };
 
 function changeChapter(e = null) {
@@ -542,9 +528,9 @@ function changeChapter(e = null) {
      // Change the active Bible chapter
      stopBubbles(e);
      if (e) { activeChapterID = e.target.id; };
-     let bid = Number(activeBookID.slice("id-book".length));
+     let bkd = Number(activeBookID.slice("id-book".length));
      let cn = Number(activeChapterID.slice("id-chapter".length));
-     nextLast(bid, cn, false);
+     nextLast(bkd, cn, false);
 };
 
 async function changeVersion(e = null) {
@@ -982,7 +968,7 @@ async function getChapter(A1 = '', AA = '', verses1 = null) {
      const activeChapter = Number(activeChapterID.slice("id-chapter".length));
 
      // Find first verse of this chapter
-     let i = wrkVerses.findIndex(v => v.bid === activeBook && v.cn === activeChapter);
+     let i = wrkVerses.findIndex(v => v.bkd === activeBook && v.cn === activeChapter);
      if (i === -1) return false;
 
      // Prepare page
@@ -1015,7 +1001,7 @@ async function getChapter(A1 = '', AA = '', verses1 = null) {
      const x = wrkVerses.length;
 
      // Main loop: iterate through verses in this chapter
-     while (i < x && wrkVerses[i].bid === activeBook && wrkVerses[i].cn === activeChapter) {
+     while (i < x && wrkVerses[i].bkd === activeBook && wrkVerses[i].cn === activeChapter) {
 
           const p = document.createElement('p');
           p.id = `id-p${wrkVerses[i].vid}`;
@@ -1024,7 +1010,7 @@ async function getChapter(A1 = '', AA = '', verses1 = null) {
 
           if (pn > 0 && paragraphLayoutDefault) {
                // Paragraph mode
-               while (i < x && wrkVerses[i].bid === activeBook && wrkVerses[i].cn === activeChapter && wrkVerses[i].pn === pn) {
+               while (i < x && wrkVerses[i].bkd === activeBook && wrkVerses[i].cn === activeChapter && wrkVerses[i].pn === pn) {
 
                     const v = wrkVerses[i];
                     if (newParagraph) {
@@ -1268,16 +1254,10 @@ async function getVersion(e = null) {
 
      let redLetter = document.getElementById('id-redLetter');
      if (redLetter) {
-          if (versions[idx].rdl) {
-
-               redLetter.style.display = 'block';
-               if (redLetterDefault === 0) { redLetter.textContent = 'Red Letter';
-               } else if (redLetterDefault === 1) { redLetter.textContent = 'Blue Letter';
-               } else if (redLetterDefault === 2) { redLetter.textContent = 'Black Letter'; };
-
-          } else {
-               redLetter.style.display = 'none';
-          };
+          redLetter.style.display = 'block';
+          if (redLetterDefault === 0) { redLetter.textContent = 'Red Letter';
+          } else if (redLetterDefault === 1) { redLetter.textContent = 'Blue Letter';
+          } else if (redLetterDefault === 2) { redLetter.textContent = 'Black Letter'; };
      };
 
      let paragraphLayout = document.getElementById('id-paragraphLayout');

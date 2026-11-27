@@ -239,14 +239,14 @@
           if (e) {
                stopBubbles(e);
                let id = e.target.id;
-               let bid = document.getElementById(id).dataset.bid;
+               let bkd = document.getElementById(id).dataset.bkd;
                let cn = document.getElementById(id).dataset.cn;
                let vh = document.getElementById(id).dataset.vn;
                let verid = Number(activeVersionID.slice("id-version".length));
 
                const readParams = new URLSearchParams();
                if (verid !== null && verid !== 'null') readParams.set('verid', verid);
-               if (bid !== null && bid !== 'null') readParams.set('bid', bid);
+               if (bkd !== null && bkd !== 'null') readParams.set('bkd', bkd);
                if (cn !== null && cn !== 'null') readParams.set('cn', cn);
                if (vh !== null && vh !== 'null') readParams.set('vh', vh);
                const readhref = `../?${readParams.toString()}`;
@@ -261,7 +261,7 @@
           a.addEventListener("click", getSearchChapter);
           a.id = `id-searchVerse${id}`;
           a.textContent = setSearchChapter(idx);
-          a.dataset.bid = verses[idx].bid;
+          a.dataset.bkd = verses[idx].bkd;
           a.dataset.cn = verses[idx].cn;
           a.dataset.vn = verses[idx].vn;
           a.classList.add('cs-searchChapter');
@@ -435,10 +435,10 @@
 
      function setSearchChapter(idx) {
 
-          let bid = verses[idx].bid;
+          let bkd = verses[idx].bkd;
           let cn = verses[idx].cn;
           let vn = verses[idx].vn;
 
-          return `${getBookTitle(bid)} ${cn}:${vn}`;
+          return `${getBookTitle(bkd)} ${cn}:${vn}`;
      };
 // End of Simple full text search engine

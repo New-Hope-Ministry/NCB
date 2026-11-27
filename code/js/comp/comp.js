@@ -22,8 +22,8 @@ let domReadyPromise = (async () => {
      async function getDefaults() {
 
           const params = new URLSearchParams(window.location.search);
-          let bid = params.get('bid');
-          if (bid) { activeBookID = `id-book${bid}`; };
+          let bkd = params.get('bkd');
+          if (bkd) { activeBookID = `id-book${bkd}`; };
           if (!activeBookID) { activeBookID = localStorage.getItem("activeBookID"); };
           if (!activeBookID) { activeBookID = defaultBookID; };
 
@@ -133,8 +133,8 @@ let domReadyPromise = (async () => {
                     val = getVersionsABR(vrsn1);
                     break;
                case "id-MenuBtn2":
-                    let bid = Number(activeBookID.slice("id-book".length));
-                    val = getBookTitle(bid);
+                    let bkd = Number(activeBookID.slice("id-book".length));
+                    val = getBookTitle(bkd);
                     break;
                case "id-MenuBtn3":
                     val = `${Number(activeChapterID.slice("id-chapter".length))}:`;
@@ -165,7 +165,7 @@ let domReadyPromise = (async () => {
           };
           if (activeBookID) {
                id = Number(activeBookID.slice("id-book".length));
-               setQuerystring('bid', id);
+               setQuerystring('bkd', id);
                selected(activeBookID, 'id-books');
           };
           if (activeChapterID) {
@@ -191,7 +191,7 @@ let domReadyPromise = (async () => {
           closeBoxes();
           selected(activeBookID, 'id-books');
           selected(activeChapterID, 'id-chapters');
-          setQuerystring('bid', activeBook);
+          setQuerystring('bkd', activeBook);
           setQuerystring('cn', 1);
           removeQueryParam('vh');
 

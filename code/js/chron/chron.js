@@ -18,12 +18,12 @@ async function changeChronChapter(e = null) {
 
      stopBubbles(e);
      let id = e.target.id;
-     let bid = Number(activeBookID.slice("id-book".length));
+     let bkd = Number(activeBookID.slice("id-book".length));
      let cn = Number(id.slice("id-chapter".length));
-     let i = chronPlan.findIndex(rec => rec.bid === bid && rec.cn === cn);
+     let i = chronPlan.findIndex(rec => rec.bkd === bkd && rec.cn === cn);
      let dayid = chronPlan[i].dy;
      //activeChapterID = id;
-     chronNextLast(bid, cn, dayid, true);
+     chronNextLast(bkd, cn, dayid, true);
      return true;
 };
 
@@ -34,7 +34,7 @@ async function changeChronDay(e = null) {
      let id = e.target.id;
      let dayid = Number(id.slice("id-day".length));
      let i = chronPlan.findIndex(rec => rec.dy === dayid);
-     chronNextLast(chronPlan[i].bid, chronPlan[i].cn, dayid, true);
+     chronNextLast(chronPlan[i].bkd, chronPlan[i].cn, dayid, true);
 };
 
 async function changeChronVersion(e = null) {
@@ -49,17 +49,17 @@ async function chronLastChapter(e = null) {
 
      stopBubbles(e);
      if (!boxesLoaded) { await loadBoxes(); };
-     let bid = Number(activeBookID.slice("id-book".length));
+     let bkd = Number(activeBookID.slice("id-book".length));
      let cn = Number(activeChapterID.slice("id-chapter".length));
-     let i = chronPlan.findIndex(rec => rec.bid === bid && rec.cn === cn);
+     let i = chronPlan.findIndex(rec => rec.bkd === bkd && rec.cn === cn);
      let idx = Number(chronPlan[i].cid);
      idx = idx - 2;
 
-     bid = chronPlan[idx].bid;
+     bkd = chronPlan[idx].bkd;
      cn = chronPlan[idx].cn;
      let day = chronPlan[idx].dy;
 
-     chronNextLast(bid, cn, day, true);
+     chronNextLast(bkd, cn, day, true);
      return;
 };
 
@@ -67,22 +67,22 @@ async function chronNextChapter(e = null) {
 
      stopBubbles(e);
      if (!boxesLoaded) { await loadBoxes(); };
-     let bid = Number(activeBookID.slice("id-book".length));
+     let bkd = Number(activeBookID.slice("id-book".length));
      let cn = Number(activeChapterID.slice("id-chapter".length));
-     let i = chronPlan.findIndex(rec => rec.bid === bid && rec.cn === cn);
+     let i = chronPlan.findIndex(rec => rec.bkd === bkd && rec.cn === cn);
      let idx = Number(chronPlan[i].cid);
 
-     bid = chronPlan[idx].bid;
+     bkd = chronPlan[idx].bkd;
      cn = chronPlan[idx].cn;
      let day = chronPlan[idx].dy;
 
-     chronNextLast(bid, cn, day, true);
+     chronNextLast(bkd, cn, day, true);
      return;
 };
 
-async function chronNextLast(bid, cn, dayid, loadChpts) {
+async function chronNextLast(bkd, cn, dayid, loadChpts) {
 
-     activeBookID = `id-book${bid}`;
+     activeBookID = `id-book${bkd}`;
      activeChapterID = `id-chapter${cn}`;
      let activeDayID = `id-day${dayid}`;
      closeBoxes();
@@ -92,7 +92,7 @@ async function chronNextLast(bid, cn, dayid, loadChpts) {
      selected(activeBookID, 'id-books');
      selected(activeChapterID, 'id-chapters');
      selected(activeDayID, 'id-days');
-     setQuerystring('bid', bid);
+     setQuerystring('bkd', bkd);
      setQuerystring('cn', cn);
 
      getMenus();
@@ -103,9 +103,9 @@ async function chronNextLast(bid, cn, dayid, loadChpts) {
 
 function getChronDay() {
 
-     let bid = Number(activeBookID.slice("id-book".length));
+     let bkd = Number(activeBookID.slice("id-book".length));
      let cn = Number(activeChapterID.slice("id-chapter".length));
-     let i = chronPlan.findIndex(rec => rec.bid === bid && rec.cn === cn);
+     let i = chronPlan.findIndex(rec => rec.bkd === bkd && rec.cn === cn);
      let day = Number(chronPlan[i].dy);
      return day;
 };
@@ -115,8 +115,8 @@ async function getDefaults() {
      const params = new URLSearchParams(window.location.search);
      //localStorage.clear();
 
-     let bid = params.get('bid');
-     if (bid) { activeBookID = `id-book${bid}`; };
+     let bkd = params.get('bkd');
+     if (bkd) { activeBookID = `id-book${bkd}`; };
      if (!activeBookID || activeBookID === 'null') { activeBookID = localStorage.getItem("activeChronBookID"); };
      if (!activeBookID || activeBookID === 'null') { activeBookID = defaultBookID; };
 
@@ -306,7 +306,7 @@ async function startUp() {
      };
      if (activeBookID) {
           id = Number(activeBookID.slice("id-book".length));
-          setQuerystring('bid', id);
+          setQuerystring('bkd', id);
           let activeDayID = `id-day${getChronDay()}`;
           selected(activeDayID, 'id-days');
      };

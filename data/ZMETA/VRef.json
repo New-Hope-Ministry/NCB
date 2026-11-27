@@ -1,852 +1,718 @@
 [
     {
-        "pwd": "Edom.",
         "rid": 1,
         "vid": 1049
     },
     {
-        "pwd": "Israel.",
         "rid": 2,
         "vid": 9057
     },
     {
-        "pwd": "thing.",
         "rid": 3,
         "vid": 10314
     },
     {
-        "pwd": "abominations.",
         "rid": 5,
         "vid": 12249
     },
     {
-        "pwd": "forever",
         "rid": 9,
         "vid": 12250
     },
     {
-        "pwd": "name.",
         "rid": 10,
         "vid": 12305
     },
     {
-        "pwd": "law.",
         "rid": 12,
         "vid": 12507
     },
     {
-        "pwd": "ground.",
         "rid": 13,
         "vid": 12584
     },
     {
-        "pwd": "comforted.",
         "rid": 20,
         "vid": 23188
     },
     {
-        "pwd": "Nazarene.",
         "rid": 21,
         "vid": 23193
     },
     {
-        "pwd": "God.",
         "rid": 22,
         "vid": 23214
     },
     {
-        "pwd": "stone.",
         "rid": 23,
         "vid": 23216
     },
     {
-        "pwd": "God.",
         "rid": 24,
         "vid": 23217
     },
     {
-        "pwd": "him.",
         "rid": 25,
         "vid": 23220
     },
     {
-        "pwd": "sprung up.",
         "rid": 26,
         "vid": 23226
     },
     {
-        "pwd": "kill!",
         "rid": 27,
         "vid": 23256
     },
     {
-        "pwd": "adultery.",
         "rid": 28,
         "vid": 23262
     },
     {
-        "pwd": "papers.",
         "rid": 29,
         "vid": 23266
     },
     {
-        "pwd": "Lord.",
         "rid": 30,
         "vid": 23268
     },
     {
-        "pwd": "tooth.",
         "rid": 31,
         "vid": 23273
     },
     {
-        "pwd": "neighbor",
         "rid": 32,
         "vid": 23278
     },
     {
-        "pwd": "sicknesses.",
         "rid": 33,
         "vid": 23363
     },
     {
-        "pwd": "you.",
         "rid": 34,
         "vid": 23470
     },
     {
-        "pwd": "sacrifice!",
         "rid": 35,
         "vid": 23497
     },
     {
-        "pwd": "Gentiles.",
         "rid": 36,
         "vid": 23508
     },
     {
-        "pwd": "donkey.",
         "rid": 37,
+        "vid": 23767
+    },
+    {
+        "rid": 38,
+        "vid": 23768
+    },
+    {
+        "rid": 39,
         "vid": 23832
     },
     {
-        "pwd": "praise'?",
-        "rid": 38,
+        "rid": 40,
         "vid": 23843
     },
     {
-        "pwd": "cornerstone.",
-        "rid": 39,
+        "rid": 41,
         "vid": 23869
     },
     {
-        "pwd": "Jacob.'?",
-        "rid": 40,
+        "rid": 42,
         "vid": 23905
     },
     {
-        "pwd": "altar",
-        "rid": 41,
+        "rid": 43,
         "vid": 23954
     },
     {
-        "pwd": "abroad.",
-        "rid": 43,
+        "rid": 45,
         "vid": 24086
     },
     {
-        "pwd": "me.",
-        "rid": 44,
+        "rid": 46,
+        "vid": 24109
+    },
+    {
+        "rid": 47,
         "vid": 24140
     },
     {
-        "pwd": "straight!",
-        "rid": 45,
+        "rid": 48,
         "vid": 24219
     },
     {
-        "pwd": "me.",
-        "rid": 46,
+        "rid": 49,
         "vid": 24470
     },
     {
-        "pwd": "written.",
-        "rid": 47,
+        "rid": 50,
         "vid": 24552
     },
     {
-        "pwd": "thieves.",
-        "rid": 52,
+        "rid": 55,
         "vid": 24658
     },
     {
-        "pwd": "footstool!",
-        "rid": 54,
+        "rid": 57,
+        "vid": 24684
+    },
+    {
+        "rid": 58,
+        "vid": 24700
+    },
+    {
+        "rid": 59,
         "vid": 24710
     },
     {
-        "pwd": "mountains.",
-        "rid": 55,
+        "rid": 60,
         "vid": 24732
     },
     {
-        "pwd": "him",
-        "rid": 58,
+        "rid": 63,
         "vid": 24776
     },
     {
-        "pwd": "scatter.",
-        "rid": 61,
+        "rid": 66,
         "vid": 24782
     },
     {
-        "pwd": "transgressors.",
-        "rid": 62,
+        "rid": 67,
         "vid": 24855
     },
     {
-        "pwd": "Lord.",
-        "rid": 63,
+        "rid": 68,
         "vid": 24997
     },
     {
-        "pwd": "pigeons.",
-        "rid": 64,
+        "rid": 69,
         "vid": 24998
     },
     {
-        "pwd": "salvation.",
-        "rid": 65,
+        "rid": 70,
         "vid": 25032
     },
     {
-        "pwd": "him.",
-        "rid": 66,
+        "rid": 71,
+        "vid": 25068
+    },
+    {
+        "rid": 72,
         "vid": 25072
     },
     {
-        "pwd": "stone.",
-        "rid": 67,
+        "rid": 73,
         "vid": 25075
     },
     {
-        "pwd": "God.",
-        "rid": 68,
+        "rid": 74,
         "vid": 25076
     },
     {
-        "pwd": "Lord.",
-        "rid": 69,
+        "rid": 75,
         "vid": 25083
     },
     {
-        "pwd": "you.",
-        "rid": 70,
+        "rid": 76,
         "vid": 25223
     },
     {
-        "pwd": "Abel",
-        "rid": 71,
+        "rid": 77,
         "vid": 25457
     },
     {
-        "pwd": "powder.",
-        "rid": 73,
+        "rid": 79,
+        "vid": 25778
+    },
+    {
+        "rid": 81,
         "vid": 25798
     },
     {
-        "pwd": "hand.",
-        "rid": 75,
+        "rid": 83,
         "vid": 25823
     },
     {
-        "pwd": "ending.",
-        "rid": 76,
+        "rid": 84,
         "vid": 25902
     },
     {
-        "pwd": "Jerusalem.",
-        "rid": 77,
+        "rid": 85,
         "vid": 26038
     },
     {
-        "pwd": "predicted.",
-        "rid": 80,
+        "rid": 88,
         "vid": 26068
     },
     {
-        "pwd": "up.",
-        "rid": 81,
+        "rid": 89,
         "vid": 26113
     },
     {
-        "pwd": "way.",
-        "rid": 82,
+        "rid": 90,
         "vid": 26135
     },
     {
-        "pwd": "eat.",
-        "rid": 83,
+        "rid": 91,
+        "vid": 26257
+    },
+    {
+        "rid": 92,
         "vid": 26289
     },
     {
-        "pwd": "me.",
-        "rid": 84,
+        "rid": 93,
         "vid": 26303
     },
     {
-        "pwd": "him.",
-        "rid": 85,
+        "rid": 94,
         "vid": 26367
     },
     {
-        "pwd": "God.",
-        "rid": 88,
+        "rid": 97,
+        "vid": 26399
+    },
+    {
+        "rid": 99,
         "vid": 26516
     },
     {
-        "pwd": "donkey.",
-        "rid": 89,
+        "rid": 100,
         "vid": 26596
     },
     {
-        "pwd": "revealed?",
-        "rid": 90,
+        "rid": 101,
         "vid": 26619
     },
     {
-        "pwd": "me.",
-        "rid": 91,
+        "rid": 102,
         "vid": 26649
     },
     {
-        "pwd": "cause.",
-        "rid": 92,
+        "rid": 103,
         "vid": 26725
     },
     {
-        "pwd": "scripture.",
-        "rid": 94,
+        "rid": 105,
         "vid": 26772
     },
     {
-        "pwd": "lost.",
-        "rid": 97,
+        "rid": 108,
         "vid": 26795
     },
     {
-        "pwd": "clothes.",
-        "rid": 99,
+        "rid": 110,
         "vid": 26850
     },
     {
-        "pwd": "mouth.",
-        "rid": 100,
+        "rid": 111,
         "vid": 26855
     },
     {
-        "pwd": "broken.",
-        "rid": 101,
+        "rid": 112,
         "vid": 26862
     },
     {
-        "pwd": "pierced.",
-        "rid": 102,
+        "rid": 113,
         "vid": 26863
     },
     {
-        "pwd": "place.",
-        "rid": 103,
+        "rid": 114,
         "vid": 26944
     },
     {
-        "pwd": "saved.",
-        "rid": 105,
+        "rid": 116,
         "vid": 26971
     },
     {
-        "pwd": "hand.",
-        "rid": 106,
+        "rid": 117,
         "vid": 26978
     },
     {
-        "pwd": "footstool.",
-        "rid": 107,
+        "rid": 118,
         "vid": 26985
     },
     {
-        "pwd": "you.",
-        "rid": 108,
+        "rid": 119,
         "vid": 27019
     },
     {
-        "pwd": "name.",
-        "rid": 109,
+        "rid": 120,
         "vid": 27020
     },
     {
-        "pwd": "blessed.",
-        "rid": 110,
+        "rid": 121,
         "vid": 27022
     },
     {
-        "pwd": "Christ.",
-        "rid": 111,
+        "rid": 122,
         "vid": 27049
     },
     {
-        "pwd": "people.",
-        "rid": 112,
+        "rid": 123,
         "vid": 27210
     },
     {
-        "pwd": "father.",
-        "rid": 113,
+        "rid": 124,
         "vid": 27396
     },
     {
-        "pwd": "David.",
-        "rid": 114,
+        "rid": 125,
         "vid": 27397
     },
     {
-        "pwd": "decay.",
-        "rid": 115,
+        "rid": 126,
         "vid": 27398
     },
     {
-        "pwd": "it.",
-        "rid": 116,
+        "rid": 127,
         "vid": 27404
     },
     {
-        "pwd": "earth.",
-        "rid": 117,
+        "rid": 128,
         "vid": 27410
     },
     {
-        "pwd": "slaughter.",
-        "rid": 118,
+        "rid": 129,
         "vid": 28153
     },
     {
-        "pwd": "nation.",
-        "rid": 119,
+        "rid": 130,
         "vid": 28163
     },
     {
-        "pwd": "son.",
-        "rid": 120,
+        "rid": 131,
         "vid": 28165
     },
     {
-        "pwd": "one.",
-        "rid": 121,
+        "rid": 132,
         "vid": 28168
     },
     {
-        "pwd": "Esau.",
-        "rid": 122,
+        "rid": 133,
         "vid": 28169
     },
     {
-        "pwd": "compassion.",
-        "rid": 123,
+        "rid": 134,
         "vid": 28171
     },
     {
-        "pwd": "earth.",
-        "rid": 124,
+        "rid": 135,
         "vid": 28173
     },
     {
-        "pwd": "people!",
-        "rid": 125,
+        "rid": 136,
         "vid": 28181
     },
     {
-        "pwd": "return.",
-        "rid": 126,
+        "rid": 137,
         "vid": 28183
     },
     {
-        "pwd": "Gomorrah.",
-        "rid": 127,
+        "rid": 138,
         "vid": 28185
     },
     {
-        "pwd": "Lord.",
-        "rid": 128,
+        "rid": 139,
         "vid": 28194
     },
     {
-        "pwd": "us?",
-        "rid": 129,
+        "rid": 140,
         "vid": 28195
     },
     {
-        "pwd": "heart.",
-        "rid": 130,
+        "rid": 141,
         "vid": 28197
     },
     {
-        "pwd": "ashamed!",
-        "rid": 131,
+        "rid": 142,
         "vid": 28200
     },
     {
-        "pwd": "will!",
-        "rid": 132,
+        "rid": 143,
         "vid": 28204
     },
     {
-        "pwd": "report?",
-        "rid": 133,
+        "rid": 144,
         "vid": 28205
     },
     {
-        "pwd": "nation.",
-        "rid": 134,
+        "rid": 145,
         "vid": 28208
     },
     {
-        "pwd": "people.",
-        "rid": 135,
+        "rid": 146,
         "vid": 28210
     },
     {
-        "pwd": "well.",
-        "rid": 136,
+        "rid": 147,
         "vid": 28213
     },
     {
-        "pwd": "lips.",
-        "rid": 137,
+        "rid": 148,
         "vid": 28214
     },
     {
-        "pwd": "day.",
-        "rid": 138,
+        "rid": 149,
         "vid": 28218
     },
     {
-        "pwd": "continuously.",
-        "rid": 140,
+        "rid": 151,
         "vid": 28220
     },
     {
-        "pwd": "Jacob.",
-        "rid": 141,
+        "rid": 152,
         "vid": 28236
     },
     {
-        "pwd": "sins.",
-        "rid": 142,
+        "rid": 153,
         "vid": 28237
     },
     {
-        "pwd": "mine.",
-        "rid": 143,
+        "rid": 154,
         "vid": 28265
     },
     {
-        "pwd": "covet!",
-        "rid": 144,
+        "rid": 155,
         "vid": 28276
     },
     {
-        "pwd": "me.",
-        "rid": 147,
+        "rid": 158,
         "vid": 28292
     },
     {
-        "pwd": "me.",
-        "rid": 148,
+        "rid": 159,
         "vid": 28307
     },
     {
-        "pwd": "name.",
-        "rid": 149,
+        "rid": 160,
         "vid": 28313
     },
     {
-        "pwd": "people.",
-        "rid": 151,
+        "rid": 162,
         "vid": 28314
     },
     {
-        "pwd": "him.",
-        "rid": 152,
+        "rid": 163,
         "vid": 28315
     },
     {
-        "pwd": "glorious.",
-        "rid": 153,
+        "rid": 164,
         "vid": 28316
     },
     {
-        "pwd": "understand.",
-        "rid": 154,
+        "rid": 165,
         "vid": 28325
     },
     {
-        "pwd": "hidden.",
-        "rid": 155,
+        "rid": 166,
         "vid": 28383
     },
     {
-        "pwd": "Lord.",
-        "rid": 156,
+        "rid": 167,
         "vid": 28395
     },
     {
-        "pwd": "him.",
-        "rid": 157,
+        "rid": 168,
         "vid": 28404
     },
     {
-        "pwd": "Christ.",
-        "rid": 158,
+        "rid": 169,
         "vid": 28411
     },
     {
-        "pwd": "craftiness.",
-        "rid": 159,
+        "rid": 170,
         "vid": 28430
     },
     {
-        "pwd": "vanity.",
-        "rid": 160,
+        "rid": 171,
         "vid": 28431
     },
     {
-        "pwd": "wheat.",
-        "rid": 161,
+        "rid": 172,
         "vid": 28550
     },
     {
-        "pwd": "around.",
-        "rid": 162,
+        "rid": 173,
         "vid": 28575
     },
     {
-        "pwd": "day.",
-        "rid": 163,
+        "rid": 174,
         "vid": 28576
     },
     {
-        "pwd": "serpents.",
-        "rid": 164,
+        "rid": 175,
         "vid": 28577
     },
     {
-        "pwd": "destroyer.",
-        "rid": 165,
+        "rid": 176,
         "vid": 28578
     },
     {
-        "pwd": "listen.",
-        "rid": 166,
+        "rid": 177,
         "vid": 28700
     },
     {
-        "pwd": "scriptures.",
-        "rid": 167,
+        "rid": 178,
         "vid": 28722
     },
     {
-        "pwd": "stated.",
-        "rid": 169,
+        "rid": 180,
         "vid": 28723
     },
     {
-        "pwd": "feet.",
-        "rid": 170,
+        "rid": 181,
         "vid": 28746
     },
     {
-        "pwd": "spirit.",
-        "rid": 171,
+        "rid": 182,
         "vid": 28764
     },
     {
-        "pwd": "victory.",
-        "rid": 173,
+        "rid": 184,
         "vid": 28773
     },
     {
-        "pwd": "victory?",
-        "rid": 174,
+        "rid": 185,
         "vid": 28774
     },
     {
-        "pwd": "spoken,",
-        "rid": 175,
+        "rid": 186,
         "vid": 28873
     },
     {
-        "pwd": "salvation.",
-        "rid": 176,
+        "rid": 187,
         "vid": 28901
     },
     {
-        "pwd": "people.",
-        "rid": 177,
+        "rid": 188,
         "vid": 28915
     },
     {
-        "pwd": "you.",
-        "rid": 178,
+        "rid": 189,
         "vid": 28916
     },
     {
-        "pwd": "daughters.",
-        "rid": 179,
+        "rid": 190,
         "vid": 28917
     },
     {
-        "pwd": "nothing.",
-        "rid": 180,
+        "rid": 191,
         "vid": 28948
     },
     {
-        "pwd": "forever.",
-        "rid": 181,
+        "rid": 192,
         "vid": 28966
     },
     {
-        "pwd": "you.",
-        "rid": 182,
+        "rid": 193,
         "vid": 29111
     },
     {
-        "pwd": "Law.",
-        "rid": 183,
+        "rid": 194,
         "vid": 29113
     },
     {
-        "pwd": "faith.",
-        "rid": 184,
+        "rid": 195,
         "vid": 29114
     },
     {
-        "pwd": "them .",
-        "rid": 185,
+        "rid": 196,
         "vid": 29115
     },
     {
-        "pwd": "God!",
-        "rid": 186,
+        "rid": 197,
         "vid": 29116
     },
     {
-        "pwd": "woman.",
-        "rid": 187,
+        "rid": 198,
         "vid": 29154
     },
     {
-        "pwd": "woman.",
-        "rid": 189,
+        "rid": 200,
         "vid": 29159
     },
     {
-        "pwd": "woman.",
-        "rid": 190,
+        "rid": 201,
         "vid": 29162
     },
     {
-        "pwd": "men.",
-        "rid": 191,
+        "rid": 202,
         "vid": 29281
     },
     {
-        "pwd": "you.",
-        "rid": 192,
+        "rid": 203,
         "vid": 29319
     },
     {
-        "pwd": "earth.",
-        "rid": 193,
+        "rid": 204,
         "vid": 29341
     },
     {
-        "pwd": "wheat,",
-        "rid": 194,
+        "rid": 205,
         "vid": 29782
     },
     {
-        "pwd": "hearts.",
-        "rid": 196,
+        "rid": 207,
         "vid": 30022
     },
     {
-        "pwd": "father.",
-        "rid": 197,
+        "rid": 208,
         "vid": 30036
     },
     {
-        "pwd": "Melchizedek.",
-        "rid": 198,
+        "rid": 209,
         "vid": 30037
     },
     {
-        "pwd": "descendants.",
-        "rid": 199,
+        "rid": 210,
         "vid": 30059
     },
     {
-        "pwd": "law.",
-        "rid": 200,
+        "rid": 211,
         "vid": 30142
     },
     {
-        "pwd": "God.",
-        "rid": 201,
+        "rid": 212,
         "vid": 30317
     },
     {
-        "pwd": "humble.",
-        "rid": 203,
+        "rid": 214,
         "vid": 30344
     },
     {
-        "pwd": "holy.",
-        "rid": 204,
+        "rid": 215,
         "vid": 30391
     },
     {
-        "pwd": "cornerstone.",
-        "rid": 205,
+        "rid": 216,
         "vid": 30407
     },
     {
-        "pwd": "offense.",
-        "rid": 206,
+        "rid": 217,
         "vid": 30408
     },
     {
-        "pwd": "healed.",
-        "rid": 207,
+        "rid": 218,
         "vid": 30424
     },
     {
-        "pwd": "astray,",
-        "rid": 208,
+        "rid": 219,
         "vid": 30425
     },
     {
-        "pwd": "earth.",
-        "rid": 209,
+        "rid": 220,
         "vid": 30437
     },
     {
-        "pwd": "fear.",
-        "rid": 210,
+        "rid": 221,
         "vid": 30440
     },
     {
-        "pwd": "rebellion.",
-        "rid": 211,
+        "rid": 222,
         "vid": 30684
     }
 ]

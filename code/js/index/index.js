@@ -113,8 +113,8 @@ async function getDefaults() {
      };
      if (!activeVersionID) { activeVersionID = defaultVersionID; };
 
-     let bid = params.get('bid');
-     if (bid) { activeBookID = `id-book${bid}`; };
+     let bkd = params.get('bkd');
+     if (bkd) { activeBookID = `id-book${bkd}`; };
      if (!activeBookID) { activeBookID = localStorage.getItem("activeBookID"); };
      if (!activeBookID) { activeBookID = defaultBookID; };
 
@@ -195,16 +195,16 @@ function readRandomChapter(e = null) {
      stopBubbles(e);
      let min = 30640;
      let i = Math.floor(Math.random() * (0 - min + 1)) + min;
-     let bid = verses[i].bid;
+     let bkd = verses[i].bkd;
      let cn = verses[i].cn;
 
-     activeBookID = `id-book${bid}`;
+     activeBookID = `id-book${bkd}`;
      activeChapterID = `id-chapter${cn}`;
      getChapter();
      closeBoxes();
      selected(activeBookID, 'id-books');
      selected(activeChapterID, 'id-chapters');
-     setQuerystring('bid', bid);
+     setQuerystring('bkd', bkd);
      setQuerystring('cn', cn);
      // getMenus is in shared.js, but it calls setMenu in the apps.js
      getMenus();
@@ -250,7 +250,7 @@ function resetDefaults() {
      selected(activeBookID, 'id-books');
      selected(activeChapterID, 'id-chapters');
 
-     setQuerystring('bid', 1);
+     setQuerystring('bkd', 1);
      setQuerystring('cn', 1);
      setQuerystring('verid', activeVersion);
 
@@ -314,8 +314,8 @@ function setMenu(ID) {
                val = getVersionsABR(verid);
                break;
           case "id-MenuBtn2":
-               let bid = Number(activeBookID.slice("id-book".length));
-               val = getBookTitle(bid);
+               let bkd = Number(activeBookID.slice("id-book".length));
+               val = getBookTitle(bkd);
                break;
           case "id-MenuBtn3":
                val = `${Number(activeChapterID.slice("id-chapter".length))}:`;
@@ -342,7 +342,7 @@ async function startUp() {
      };
      if (activeBookID) {
           id = Number(activeBookID.slice("id-book".length));
-          setQuerystring('bid', id);
+          setQuerystring('bkd', id);
           selected(activeBookID, 'id-books');
      };
      if (activeChapterID) {
