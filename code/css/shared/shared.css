@@ -36,7 +36,7 @@
 }
 
 /* Add Background Image to headers */
-     #id-sunshine { position: fixed; top: 0; left: 0; background-image: var(--headerImg); background-size: cover; background-position: center; background-repeat: no-repeat; height: 4rem; width: 100%; z-index: 1200; aspect-ratio: 1200 / 100; border-bottom: 5px solid var(--darkGray); }
+     #id-sunshine { position: fixed; top: 0; left: 0; background-color: var(--gradientDark); background-image: var(--headerImg); background-size: cover; background-position: center; background-repeat: no-repeat; height: 4rem; width: 100%; z-index: 1200; aspect-ratio: 1200 / 100; border-bottom: 5px solid var(--darkGray); }
 /* End Add Background Image to header */
 
 html { font-size: 110%; }

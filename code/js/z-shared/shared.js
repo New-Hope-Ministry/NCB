@@ -1,6 +1,6 @@
 /*******************************/
 // Golbal Variables
-const dateEdited = '11-27-2026';
+const dateEdited = '12-04-2026';
 const copyrighted = '2018-2026';
 const goHome = 'https://thearkbible.com';
 const isLive = false;
@@ -906,8 +906,13 @@ async function getChapter(A1 = '', AA = '', verses1 = null) {
                text.id = `id-avers${AA}${v.vn}`;
 
                let vt = v.vt;
-               let verid = Number(activeVersionID.slice('id-version'.length));
+
+               //let verid = Number(activeVersionID.slice('id-version'.length));
+               let verid;
+               if(A1 === '1') { verid = Number(activeCompVrsnID.slice('id-versionA'.length));
+                } else { verid = Number(activeVersionID.slice('id-version'.length)); };
                let val = getVersionsABR(verid);
+
                let citationBtn = document.getElementById('id-citationSettings');
                if (citationsOn) {
 
@@ -922,8 +927,8 @@ async function getChapter(A1 = '', AA = '', verses1 = null) {
                     if (vt.includes("[rr")) {
                          if (referencesOn) { vt = addLink(vt, 'rr');
                          } else { //let text = vt.replace(/\[[a-zA-Z]\d+\]/g, '');
-                         let txt = vt.replace(/\[rr\d*\]/g, '');
-                         vt = txt;
+                              let txt = vt.replace(/\[rr\d*\]/g, '');
+                              vt = txt;
                          };
                     };
 
@@ -934,7 +939,9 @@ async function getChapter(A1 = '', AA = '', verses1 = null) {
                if (citationBtn) { citationBtn.style.display = 'block'; };
 
                let rndr = v.jq === 1 ? JesusQuote(vt) : vt;
-               if (val === 'AKV') { rndr = rndr.replace(/\[(?![a-z]{2}\d+)(?![a-z]\])([^\]]+)\]/gi, '<i class="cs-italic" >$1</i>'); };
+               if (val === 'AKV') {
+                    rndr = rndr.replace(/\[(?![a-z]{2}\d+)(?![a-z]\])([^\]]+)\]/gi, '<i class="cs-italic" >$1</i>');
+               };
                text.innerHTML = rndr;
                sp.appendChild(text);
                return sp;

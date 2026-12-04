@@ -79,6 +79,7 @@ window.onbeforeunload = (event) => {
           if (!activeChapterID) { activeChapterID = localStorage.getItem("activeChapterID"); };
           if (!activeChapterID) { activeChapterID = defaultChapterID; };
 
+          setTheme = localStorage.getItem("setTheme");
           return true;
      };
 
