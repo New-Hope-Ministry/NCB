@@ -1,6 +1,6 @@
 /*******************************/
 // Golbal Variables
-const dateEdited = '12-04-2026';
+const dateEdited = '12-07-2026';
 const copyrighted = '2018-2026';
 const goHome = 'https://thearkbible.com';
 const isLive = false;
@@ -909,8 +909,8 @@ async function getChapter(A1 = '', AA = '', verses1 = null) {
 
                //let verid = Number(activeVersionID.slice('id-version'.length));
                let verid;
-               if(A1 === '1') { verid = Number(activeCompVrsnID.slice('id-versionA'.length));
-                } else { verid = Number(activeVersionID.slice('id-version'.length)); };
+               if(A1 === '') { verid = Number(activeVersionID.slice('id-version'.length));
+                } else { verid = Number(activeCompVrsnID.slice('id-versionA'.length)); };
                let val = getVersionsABR(verid);
 
                let citationBtn = document.getElementById('id-citationSettings');
