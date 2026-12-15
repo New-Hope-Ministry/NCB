@@ -23,6 +23,13 @@
             "type": "node"
         },
         {
+            "name": "Launch Node test.js",
+            "program": "${workspaceFolder}/data/test.js",
+            "request": "launch",
+            "skipFiles": ["<node_internals>/**"],
+            "type": "node"
+        },
+        {
             "type": "chrome",
             "request": "launch",
             "name": "Launch chron.html",

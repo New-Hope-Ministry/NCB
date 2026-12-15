@@ -108,7 +108,7 @@ async function getDefaults() {
           activeVersionID = localStorage.getItem("activeVersionID");
           if (activeVersionID) {
                activeVersion = Number(activeVersionID.slice('id-version'.length));
-               if (activeVersion > 9) { activeVersionID = defaultVersionID; localStorage.removeItem("activeVersionID"); };
+               if (activeVersion > 8) { activeVersionID = defaultVersionID; localStorage.removeItem("activeVersionID"); };
           };
      };
      if (!activeVersionID) { activeVersionID = defaultVersionID; };
