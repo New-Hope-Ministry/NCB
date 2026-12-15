@@ -9,7 +9,8 @@
                     let rec = await getDefaults();
                     if (activeVersionID) {
                          let id = Number(activeVersionID.slice("id-version".length));
-                         i = versions.findIndex(rec => rec.id === id);
+                         //i = versions.findIndex(rec => rec.id === id);
+                         i = id - 1;
                          document.getElementById('id-searchVersion').textContent = `${versions[i].t} - ${versions[i].ar}`;
                     };
                     if (rec) { verses = await fetchVerses(i); };
@@ -166,7 +167,8 @@
           closeBoxes();
           activeVersionID = e.target.id;
           let idx = Number(activeVersionID.slice("id-version".length));
-          let id = versions.findIndex(rec => rec.id === idx);
+          //let id = versions.findIndex(rec => rec.id === idx);
+          let id = idx - 1;
 
           verses = await fetchVerses(id);
           document.getElementById('id-searchVersion').textContent = `${versions[id].t} - ${versions[id].ar}`;

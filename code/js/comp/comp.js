@@ -264,7 +264,8 @@ let domReadyPromise = (async () => {
           if (!id || id === 'id-resetDefaults') { id = activeCompVrsnID; };
 
           let verid1 = Number(id.slice("id-versionA".length));
-          let idx = versions.findIndex(rec => rec.id === verid1);
+          //let idx = versions.findIndex(rec => rec.id === verid1);
+          let idx =  verid1 - 1;
           verses1 = await fetchVerses(idx);
           await getChapter(1, 'A', verses1);
           document.getElementById('id-headline1').textContent = versions[idx].t;

@@ -71,7 +71,7 @@ self.addEventListener('fetch', event => {
                // This can be removed after editing TWF is finished
                if (navigator.onLine) {
 
-                    if (filename === 'variables.js') {
+                    if (filename === 'shared.js') {
                          if (updateVar) {
                               const headResponse = await fetch(event.request, { method: 'HEAD', redirect: 'follow' });
                               const newETag = headResponse.headers.get('ETag');
@@ -143,9 +143,9 @@ function cleanResponse(response) {
                statusText: response.statusText,
                headers: response.headers,
           });
-     }
+     };
      return response;
-}
+};
 
 async function fetchOnlineUpdate(evr, filename) {
 
@@ -214,7 +214,7 @@ async function checkCaches(cacheToCheck) {
                     };
                } else {
                     console.log(`Resource ${url} is still fresh (ETag match or no ETag change).`);
-               }
+               };
           } else {
                console.log(`Resource ${url} in cache keys but no direct match found, skipping ETag check for now.`);
           };

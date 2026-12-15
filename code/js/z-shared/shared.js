@@ -1248,7 +1248,8 @@ async function getVersion(e = null) {
      if (!id || id === 'id-resetDefaults') { id = activeVersionID; };
 
      activeVersion = Number(id.slice('id-version'.length));
-     let idx = versions.findIndex(rec => rec.id === activeVersion);
+     //let idx = versions.findIndex(rec => rec.id === activeVersion);
+     let idx = activeVersion - 1;
      let hdl = document.getElementById('id-headline');
      if (hdl) { hdl.textContent = `${versions[idx].t}` };
      verses = await fetchVerses(idx);
@@ -1277,7 +1278,8 @@ async function getVersion(e = null) {
 
 function getVersionsABR(vrsn) {
 
-     let vdx = versions.findIndex(rec => rec.id === vrsn);
+     //let vdx = versions.findIndex(rec => rec.id === vrsn);
+     let vdx = vrsn - 1;
      return versions[vdx].ar;
 };
 

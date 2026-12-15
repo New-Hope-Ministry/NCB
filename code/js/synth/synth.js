@@ -257,7 +257,8 @@ window.onbeforeunload = (event) => {
           //let activeBook = Number(activeBookID.slice("id-book".length));
           let activeChapter = Number(activeChapterID.slice("id-chapter".length));
           let activeVersion = Number(activeVersionID.slice("id-version".length));
-          let idx = versions.findIndex(rec => rec.id === activeVersion);
+          //let idx = versions.findIndex(rec => rec.id === activeVersion);
+          let idx = activeVersion - 1;
           //let book = getBookTitle(activeBook);
           let book = document.getElementById('id-navTitle').textContent.replace(/\s*\d+$/, "").trim();
           let chpt = document.getElementById('id-chpt').textContent;
@@ -410,8 +411,8 @@ window.onbeforeunload = (event) => {
           isPaused = false;
 
           let activeVersion = Number(activeVersionID.slice("id-version".length));
-          let i = versions.findIndex(rec => rec.id === activeVersion);
-
+          //let i = versions.findIndex(rec => rec.id === activeVersion);
+          let i = activeVersion - 1;
           speechSynthesis.cancel();
 
           await delay(300);
