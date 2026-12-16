@@ -24,7 +24,8 @@ const defaultBookID = `id-book1`;
 const defaultChapterID = `id-chapter1`;
 const defaultDayID = `id-day1`;
 const defaultFontSize = 1.06;
-const defaultVersionID = `id-version8`; // Version Defaults: KJV = 8, TWF = 11
+const defaultHighVersion = 8;
+const defaultVersionID = `id-version${defaultHighVersion}`; // Version Defaults: KJV = 8, TWF = 11
 const defaultCompVrsnID = `id-versionA1`; // Compare Version Defaults: AKJ = 1, TWF = 11
 // End of Keep the defaults here!
 
@@ -1137,6 +1138,7 @@ async function getDesignDefaults() {
      if (svd) { savedLocal = svd; };
      setTheme = localStorage.getItem("setTheme");
 
+     //The following turns citations on and off
      let dct = localStorage.getItem('dictionary');
      if (dct !== null) { dictionaryOn = Number(dct); };
      let ref = localStorage.getItem('references');

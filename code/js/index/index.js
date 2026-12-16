@@ -96,7 +96,7 @@ async function getDefaults() {
      //Change verid & activeVersion if number of versions has changed
      let verid = params.get('verid');
      if (verid) { verid = Number(verid); };
-     if (verid) { if (verid > 9) { verid = 9;  setQuerystring('verid', verid); }; activeVersionID = `id-version${verid}`; };
+     if (verid) { if (verid > defaultHighVersion) { verid = defaultHighVersion; setQuerystring('verid', verid); }; activeVersionID = `id-version${verid}`; };
 
      // for testing
      //if (verid) { activeVersionID = `id-version${verid}`; };
@@ -108,7 +108,7 @@ async function getDefaults() {
           activeVersionID = localStorage.getItem("activeVersionID");
           if (activeVersionID) {
                activeVersion = Number(activeVersionID.slice('id-version'.length));
-               if (activeVersion > 8) { activeVersionID = defaultVersionID; localStorage.removeItem("activeVersionID"); };
+               if (activeVersion > defaultHighVersion) { activeVersionID = defaultVersionID; localStorage.removeItem("activeVersionID"); };
           };
      };
      if (!activeVersionID) { activeVersionID = defaultVersionID; };
