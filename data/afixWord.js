@@ -92,49 +92,6 @@ function saveDeleted(rawVerses, ver) {
      console.log('...');
 };
 
-
-
-function setReference(rawVerses, ver) {
-
-     const letter = 'rr';
-     const regex = new RegExp(`\\[${letter}\\d+\\]`, 'g');
-     rawVerses = rawVerses.replace(regex, '');
-
-     const referencePath = './data/ZMETA/VRef.json';
-     const referenceFile = fs.readFileSync(referencePath, 'utf8');
-     const jsonData = JSON.parse(referenceFile);
-     const records = JSON.parse(rawVerses);
-     for (const item of jsonData) {
-
-          let i = records.findIndex(rec => rec.vid === item.vid);
-          const record = records[i].vt;
-          records[i].vt = `${record}[${letter}${item.rid}]`;
-     };
-     //verseData = JSON.stringify(records, null, 2);
-     console.log(`${ver} Reference completed! Verses Referenced: ${jsonData.length}`);
-     return JSON.stringify(records, null, 2);
-};
-
-function xecute(ver) {
-
-     let versePath = `data\\${ver}\\${ver}Verses.json`;
-     let verseData = fs.readFileSync(versePath, 'utf8');
-
-     let rawVerses = deleteAllBrackets(verseData, ver);
-     rawVerses = setReference(rawVerses, ver);
-     rawVerses = setDictionary(rawVerses, ver);
-     //saveDeleted(rawVerses, ver);  // run only to save unminified files
-     if (minn) { minifyVerses(rawVerses, ver); } else { minifyJson(rawVerses, ver); minn = true; };
-};
-
-console.log('Process Started..........!');
-for (const item of versions) { xecute(item.ar); };
-//xecute('TWF');
-
-console.log('ALL Finished and Complete!');
-console.log('**************************');
-console.log('**************************');
-
 function setDictionary(rawVerses, ver = '') {
 
      const letter = 'dd';
@@ -309,3 +266,44 @@ function setDictionary(rawVerses, ver = '') {
      console.log(`${ver} Dictionary completed! Words changed: ${changedWordsCount}`);
      return JSON.stringify(records, null, 2);
 };
+
+function setReference(rawVerses, ver) {
+
+     const letter = 'rr';
+     const regex = new RegExp(`\\[${letter}\\d+\\]`, 'g');
+     rawVerses = rawVerses.replace(regex, '');
+
+     const referencePath = './data/ZMETA/VRef.json';
+     const referenceFile = fs.readFileSync(referencePath, 'utf8');
+     const jsonData = JSON.parse(referenceFile);
+     const records = JSON.parse(rawVerses);
+     for (const item of jsonData) {
+
+          let i = records.findIndex(rec => rec.vid === item.vid);
+          const record = records[i].vt;
+          records[i].vt = `${record}[${letter}${item.rid}]`;
+     };
+     //verseData = JSON.stringify(records, null, 2);
+     console.log(`${ver} Reference completed! Verses Referenced: ${jsonData.length}`);
+     return JSON.stringify(records, null, 2);
+};
+
+function xecute(ver) {
+
+     let versePath = `data\\${ver}\\${ver}Verses.json`;
+     let verseData = fs.readFileSync(versePath, 'utf8');
+
+     let rawVerses = deleteAllBrackets(verseData, ver);
+     rawVerses = setReference(rawVerses, ver);
+     rawVerses = setDictionary(rawVerses, ver);
+     //saveDeleted(rawVerses, ver);  // run only to save unminified files
+     if (minn) { minifyVerses(rawVerses, ver); } else { minifyJson(rawVerses, ver); minn = true; };
+};
+
+console.log('Process Started..........!');
+for (const item of versions) { xecute(item.ar); };
+//xecute('TWF');
+
+console.log('ALL Finished and Complete!');
+console.log('**************************');
+console.log('**************************');
